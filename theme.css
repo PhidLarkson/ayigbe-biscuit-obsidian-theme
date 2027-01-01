@@ -1,171 +1,510 @@
-:root {
-	--input-focus-border-color: Highlight;
-	--input-focus-outline: 1px solid Canvas;
-	--input-unfocused-border-color: transparent;
-	--input-disabled-border-color: transparent;
-	--input-hover-border-color: rgb(255, 230, 0);
-	--ribbon-background: rgb(94, 82, 69);
- }
- 
-body {
-	--radius-s: 3px;
-	--radius-m: 3px;
-	--radius-l: 3px;
-	--input-radius: 3px;
-	--tab-radius-active: 3px;
-	--checkbox-radius: 3px;
-	--toggle-radius: 3px;
-	--toggle-thumb-radius: 3px;
-	--slider-thumb-radius: 3px;
-	--font-text-theme: monospace;
+/*
+  Ayigbe Biscuit 2.0
+  Pale dough, toasted edges, a sun pressed into the middle, and a flick of ink.
+  Every colour is set once, in the two palettes below.
+*/
 
+/* ---------- Palettes ---------- */
+
+.theme-light {
+	--dough: #fffaf0;        /* the page */
+	--dough-2: #f6ead3;      /* sidebars */
+	--dough-3: #eedfc2;      /* selected */
+	--dough-4: #d9bd92;      /* lines */
+	--crust: #745634;        /* quiet text */
+	--crumb: #5e452a;        /* secondary text */
+	--char: #33241a;         /* text */
+	--toast: #954309;        /* links, buttons, marks */
+	--toast-deep: #713206;
+	--on-toast: #fffaf0;
+	--glaze: rgba(232, 167, 62, 0.34);
+
+	--c-red: #a8321f;
+	--c-orange: #954309;
+	--c-yellow: #745300;
+	--c-green: #4b5d17;
+	--c-teal: #2b6b5e;
+	--c-blue: #3a6080;
+	--c-purple: #7b4a72;
+	--c-pink: #9c3f58;
+	--ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' stroke='%234a2f17' stroke-linecap='round'%3E%3Cpath stroke-width='1' stroke-opacity='0.38' d='M44 123h0M61 147h0M297 281h0M157 284h0M187 275h0M400 226h0M226 471h0M96 215h0M283 250h0M263 267h0M201 184h0M351 272h0M232 285h0M7 177h0M399 252h0M76 302h0M186 232h0M316 287h0M123 395h0M45 218h0M410 212h0M237 297h0M270 307h0M251 454h0M228 172h0M300 184h0M211 402h0M14 289h0M128 204h0M207 279h0M96 103h0M101 65h0M184 250h0M404 300h0M133 292h0M219 338h0M138 305h0M382 472h0M96 228h0M104 243h0M259 454h0M169 220h0M81 158h0M241 393h0M59 116h0M178 259h0M411 167h0M212 268h0M249 325h0M277 417h0M293 146h0M220 264h0M258 390h0M261 475h0M453 245h0M443 129h0M242 269h0M45 203h0M59 245h0M298 352h0M337 213h0M425 213h0M14 159h0M91 34h0M230 303h0M201 302h0M254 396h0M54 263h0M465 264h0M92 281h0M137 270h0M475 433h0M70 187h0M96 367h0M366 470h0M355 123h0M406 222h0M377 390h0M274 400h0M211 221h0M281 304h0'/%3E%3Cpath stroke-width='1.9' stroke-opacity='0.42' d='M365 355h0M416 255h0M243 362h0M263 324h0M263 286h0M354 338h0M169 329h0M200 379h0M350 186h0M221 240h0M77 215h0M54 226h0M76 407h0M472 271h0M265 372h0M278 331h0M186 193h0M240 313h0M296 258h0M112 356h0M152 151h0M125 47h0M105 189h0M377 211h0M134 56h0M118 206h0M37 287h0M334 292h0'/%3E%3Cpath stroke-width='3.2' stroke-opacity='0.5' d='M242 233h0M90 244h0M38 307h0M19 31h0M253 300h0M440 226h0M290 414h0M242 334h0M46 30h0M137 103h0M200 261h0'/%3E%3C/svg%3E");
+	--ink-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' stroke='%234a2f17' stroke-linecap='round'%3E%3Cpath stroke-width='1' stroke-opacity='0.11' d='M328 25h0M153 383h0M24 200h0M413 171h0M174 67h0M94 328h0M5 125h0M113 471h0M213 359h0M401 286h0M279 222h0M273 391h0M155 212h0M350 248h0M398 12h0M106 28h0'/%3E%3Cpath stroke-width='1.9' stroke-opacity='0.12' d='M191 279h0M345 120h0M22 47h0M289 307h0M237 64h0M395 402h0'/%3E%3Cpath stroke-width='3.2' stroke-opacity='0.14' d='M437 69h0M134 115h0'/%3E%3C/svg%3E");
+	color-scheme: light;
 }
 
 .theme-dark {
-	--background-primary: #120f0b;
-	--background-secondary: #120f0b;
+	--dough: #17110c;
+	--dough-2: #1f1710;
+	--dough-3: #2d2218;
+	--dough-4: #4a3826;
+	--crust: #a08a6d;
+	--crumb: #c4ae8e;
+	--char: #efe2cb;
+	--toast: #e8a04e;
+	--toast-deep: #f4bd7a;
+	--on-toast: #1f1409;
+	--glaze: rgba(232, 160, 78, 0.28);
 
-	--ribbon-background: rgba(94, 82, 69, 0.507);
-	--ribbon-background-collapsed: #120f0b;
-	--titlebar-background: rgb(94, 82, 69);
-	--titlebar-background-focused: rgb(94, 82, 69);
+	--c-red: #ec8069;
+	--c-orange: #e8a04e;
+	--c-yellow: #e6c263;
+	--c-green: #a9b665;
+	--c-teal: #85b8a4;
+	--c-blue: #8fb0c9;
+	--c-purple: #c79bbd;
+	--c-pink: #e291a0;
+	--ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' stroke='%23e9c793' stroke-linecap='round'%3E%3Cpath stroke-width='1' stroke-opacity='0.32' d='M44 123h0M61 147h0M297 281h0M157 284h0M187 275h0M400 226h0M226 471h0M96 215h0M283 250h0M263 267h0M201 184h0M351 272h0M232 285h0M7 177h0M399 252h0M76 302h0M186 232h0M316 287h0M123 395h0M45 218h0M410 212h0M237 297h0M270 307h0M251 454h0M228 172h0M300 184h0M211 402h0M14 289h0M128 204h0M207 279h0M96 103h0M101 65h0M184 250h0M404 300h0M133 292h0M219 338h0M138 305h0M382 472h0M96 228h0M104 243h0M259 454h0M169 220h0M81 158h0M241 393h0M59 116h0M178 259h0M411 167h0M212 268h0M249 325h0M277 417h0M293 146h0M220 264h0M258 390h0M261 475h0M453 245h0M443 129h0M242 269h0M45 203h0M59 245h0M298 352h0M337 213h0M425 213h0M14 159h0M91 34h0M230 303h0M201 302h0M254 396h0M54 263h0M465 264h0M92 281h0M137 270h0M475 433h0M70 187h0M96 367h0M366 470h0M355 123h0M406 222h0M377 390h0M274 400h0M211 221h0M281 304h0'/%3E%3Cpath stroke-width='1.9' stroke-opacity='0.36' d='M365 355h0M416 255h0M243 362h0M263 324h0M263 286h0M354 338h0M169 329h0M200 379h0M350 186h0M221 240h0M77 215h0M54 226h0M76 407h0M472 271h0M265 372h0M278 331h0M186 193h0M240 313h0M296 258h0M112 356h0M152 151h0M125 47h0M105 189h0M377 211h0M134 56h0M118 206h0M37 287h0M334 292h0'/%3E%3Cpath stroke-width='3.2' stroke-opacity='0.42' d='M242 233h0M90 244h0M38 307h0M19 31h0M253 300h0M440 226h0M290 414h0M242 334h0M46 30h0M137 103h0M200 261h0'/%3E%3C/svg%3E");
+	--ink-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' stroke='%23e9c793' stroke-linecap='round'%3E%3Cpath stroke-width='1' stroke-opacity='0.11' d='M328 25h0M153 383h0M24 200h0M413 171h0M174 67h0M94 328h0M5 125h0M113 471h0M213 359h0M401 286h0M279 222h0M273 391h0M155 212h0M350 248h0M398 12h0M106 28h0'/%3E%3Cpath stroke-width='1.9' stroke-opacity='0.12' d='M191 279h0M345 120h0M22 47h0M289 307h0M237 64h0M395 402h0'/%3E%3Cpath stroke-width='3.2' stroke-opacity='0.14' d='M437 69h0M134 115h0'/%3E%3C/svg%3E");
+	color-scheme: dark;
+}
 
-	--canvas-background	: rgba(26, 21, 18, 0.664);
-	--canvas-card-label-color	: rgb(92, 92, 92);
-	
-	--status-bar-background	: rgba(94, 82, 69, 0.527);
-	--divider-width	: 0.5px;
-	--tab-background-active	: #120f0b;
-	--tab-curve	: 3px;
-	--tab-radius-active	: 1px;
-	--link-color: rgb(161, 161, 161);
-	--link-external-color	: rgb(78, 140, 168);
-	--link-hover-color: #fff59a;
-	--link-external-color-hover	: rgb(255, 245, 151);
+/* ---------- Shape and type ---------- */
 
-	--code-background	: rgb(39, 32, 26);
-	--code-white-space	: pre-wrap;
-	--code-size	: 12px;
-	--code-normal: rgb(255, 255, 255);	
-	--code-comment: grey;	
-	--code-function	: rgb(240, 255, 156);
-	--code-important	: rgb(255, 230, 0);
-	--code-keyword	: rgb(0, 255, 221);
-	--code-operator	: rgb(255, 255, 255);
-	--code-property	: rgb(158, 123, 255);
-	--code-string	: rgb(0, 255, 85);
-	--code-value	: rgb(255, 0, 149);
+body {
+	--font-text-theme: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Menlo, Consolas, monospace;
+	--font-interface-theme: var(--font-text-theme);
+	--font-monospace-theme: var(--font-text-theme);
 
-	--embed-background: rgb(24, 18, 13);
+	--radius-s: 6px;
+	--radius-m: 8px;
+	--radius-l: 10px;
+	--radius-xl: 12px;
+	--input-radius: 6px;
+	--button-radius: 6px;
+	--tag-radius: 20px;
+	--tab-radius: 8px;
+	--tab-radius-active: 8px;
+	--tab-curve: 0;
+	--toggle-radius: 20px;
+	--toggle-thumb-radius: 20px;
+	--slider-thumb-radius: 6px;
+	--callout-radius: 10px;
+	--checkbox-radius: 50%;
+	--checkbox-size: 1.15em;
 
-	--blockquote-background-color: rgba(39, 39, 39, 0.493);
+	--line-height-normal: 1.75;
+	--p-spacing: 1.1rem;
+	--bold-weight: 700;
 
-	--inline-title-color: rgb(241, 206, 88);
+	--inline-title-size: 2.1em;
+	--inline-title-weight: 800;
+	--inline-title-line-height: 1.2;
+	--h1-size: 1.75em;
+	--h2-size: 1.4em;
+	--h3-size: 1.18em;
+	--h4-size: 1.05em;
+	--h5-size: 1em;
+	--h6-size: 0.9em;
+	--h1-weight: 800;
+	--h2-weight: 750;
+	--h3-weight: 700;
+	--h4-weight: 700;
+	--h5-weight: 700;
+	--h6-weight: 700;
+	--h1-line-height: 1.25;
+	--h2-line-height: 1.3;
 
-	--list-marker-color	: rgb(255, 166, 0);
+	/* The sun stamped on every biscuit */
+	--sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='2.3' stroke-linecap='round' fill='none'%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%23000' stroke='none'/%3E%3Cpath d='M12 6.6V2.4M12 21.6v-4.2M17.4 12h4.2M2.4 12h4.2M15.8 8.2l3-3M5.2 18.8l3-3M15.8 15.8l3 3M5.2 5.2l3 3'/%3E%3C/svg%3E");
+}
 
-	--table-background	: rgba(94, 82, 69, 0.137);
-	--table-header-color: rgb(141, 134, 131);
+/* ---------- Palette to Obsidian ---------- */
 
-	--tag-background: rgba(94, 82, 69, 0.37);
-	--tag-radius	: 3px;
+.theme-light,
+.theme-dark {
+	--background-primary: var(--dough);
+	--background-primary-alt: var(--dough-2);
+	--background-secondary: var(--dough-2);
+	--background-secondary-alt: var(--dough-3);
+	--background-modifier-hover: color-mix(in srgb, var(--toast) 11%, transparent);
+	--background-modifier-active-hover: color-mix(in srgb, var(--toast) 18%, transparent);
+	--background-modifier-border: color-mix(in srgb, var(--dough-4) 60%, transparent);
+	--background-modifier-border-hover: var(--dough-4);
+	--background-modifier-border-focus: var(--toast);
+	--background-modifier-form-field: var(--dough);
+	--background-modifier-error: var(--c-red);
+	--background-modifier-success: var(--c-green);
 
-	
-	/* --status-bar-position: left; */
-	--canvas-dot-pattern: 	rgba(70, 58, 33);
+	--text-normal: var(--char);
+	--text-muted: var(--crumb);
+	--text-faint: var(--crust);
+	--text-accent: var(--toast);
+	--text-accent-hover: var(--toast-deep);
+	--text-on-accent: var(--on-toast);
+	--text-on-accent-inverted: var(--on-toast);
+	--text-error: var(--c-red);
+	--text-success: var(--c-green);
+	--text-warning: var(--c-orange);
+	--text-selection: var(--glaze);
+	--text-highlight-bg: var(--glaze);
+	--caret-color: var(--toast);
 
-	--graph-node: rgb(255, 255, 255);
-	--graph-node-unresolved	: rgb(255, 0, 0);
-	--graph-node-focused	: rgb(0, 132, 255);
-	--graph-node-tag	: rgb(95, 90, 74);
-	--graph-node-attachment	: rgb(43, 255, 0);
-	--graph-line	: rgba(255, 237, 197, 0.288);
-  }
-  
-  .theme-light {
-	--background-primary: #ffffff;
-	--background-secondary: rgb(255, 230, 204);
+	--interactive-normal: var(--dough-2);
+	--interactive-hover: var(--dough-3);
+	--interactive-accent: var(--toast);
+	--interactive-accent-hover: var(--toast-deep);
 
-	--ribbon-background: rgb(255, 230, 204);
-	--ribbon-background-collapsed: rgb(255, 230, 204);
-	--titlebar-background: rgb(255, 230, 204);
-	--titlebar-background-focused: rgb(255, 230, 204);
+	--color-red: var(--c-red);
+	--color-orange: var(--c-orange);
+	--color-yellow: var(--c-yellow);
+	--color-green: var(--c-green);
+	--color-cyan: var(--c-teal);
+	--color-blue: var(--c-blue);
+	--color-purple: var(--c-purple);
+	--color-pink: var(--c-pink);
 
-	--canvas-background	: rgba(255, 255, 255, 0.664);
-	--canvas-card-label-color	: rgb(92, 92, 92);
-	
-	--status-bar-background	: rgba(255, 230, 204, 0.562);
-	--divider-width	: 0.5px;
-	--tab-background-active	: rgb(255, 255, 255);
-	--tab-curve	: 3px;
-	--tab-radius-active	: 1px;
-	--link-color: rgb(161, 161, 161);
-	--link-external-color	: rgb(78, 140, 168);
-	--link-hover-color: rgb(134, 130, 87);
-	--link-external-color-hover	: rgb(134, 130, 87);
+	--titlebar-background: transparent;
+	--titlebar-background-focused: transparent;
+	--titlebar-text-color: var(--crumb);
+	--titlebar-text-color-focused: var(--char);
+	--ribbon-background: transparent;
+	--ribbon-background-collapsed: transparent;
+	--tab-container-background: transparent;
+	--tab-background-active: var(--dough);
+	--tab-text-color: var(--crust);
+	--tab-text-color-focused: var(--crumb);
+	--tab-text-color-focused-active: var(--char);
+	--tab-text-color-focused-active-current: var(--char);
+	--tab-outline-color: transparent;
+	--divider-color: transparent;
+	--divider-color-hover: var(--toast);
+	--status-bar-background: transparent;
+	--status-bar-border-color: transparent;
+	--status-bar-text-color: var(--crust);
+	--icon-color: var(--crumb);
+	--icon-color-hover: var(--char);
+	--icon-color-active: var(--toast);
+	--icon-color-focused: var(--toast);
 
-	--code-background	: rgb(255, 229, 206);
-	--code-white-space	: pre-wrap;
-	--code-size	: 12px;
-	--code-normal: rgb(122, 122, 122);	
-	--code-comment: grey;	
-	--code-function	: rgb(59, 70, 0);
-	--code-important	: rgb(255, 230, 0);
-	--code-keyword	: rgb(1, 145, 125);
-	--code-operator	: rgb(110, 110, 110);
-	--code-property	: rgb(128, 98, 209);
-	--code-string	: rgb(3, 148, 51);
-	--code-value	: rgb(255, 0, 149);
+	--nav-item-color: var(--crumb);
+	--nav-item-color-hover: var(--char);
+	--nav-item-color-active: var(--char);
+	--nav-item-background-active: var(--dough-3);
+	--nav-item-weight-active: 700;
+	--nav-indentation-guide-color: transparent;
+	--nav-collapse-icon-color: var(--crust);
 
-	--embed-background: rgb(241, 241, 241);
+	--inline-title-color: var(--char);
+	--h1-color: var(--char);
+	--h2-color: var(--char);
+	--h3-color: var(--toast);
+	--h4-color: var(--char);
+	--h5-color: var(--crumb);
+	--h6-color: var(--crust);
 
-	--blockquote-background-color: rgba(39, 39, 39, 0.493);
+	--link-color: var(--toast);
+	--link-color-hover: var(--toast-deep);
+	--link-external-color: var(--c-teal);
+	--link-external-color-hover: var(--char);
+	--link-unresolved-color: var(--crust);
+	--link-unresolved-opacity: 1;
+	--link-unresolved-decoration-color: var(--crust);
 
-	--inline-title-color: rgb(241, 206, 88);
+	--list-marker-color: var(--toast);
+	--list-marker-color-hover: var(--toast-deep);
+	--list-marker-color-collapsed: var(--toast);
+	--indentation-guide-color: var(--dough-4);
+	--indentation-guide-color-active: var(--toast);
 
-	--list-marker-color	: rgb(255, 166, 0);
+	--checkbox-color: var(--toast);
+	--checkbox-color-hover: var(--toast-deep);
+	--checkbox-border-color: var(--crust);
+	--checkbox-border-color-hover: var(--toast);
+	--checkbox-marker-color: var(--on-toast);
+	--checklist-done-color: var(--crust);
 
-	--table-background	: rgba(184, 184, 184, 0.137);
-	--table-header-color: rgb(141, 134, 131);
+	--blockquote-border-color: transparent;
+	--blockquote-color: var(--crumb);
 
-	--tag-background: rgba(255, 255, 255, 0.37);
-	--tag-color:rgb(255, 170, 0);
-	--tag-radius	: 3px;
-	
-	/* --status-bar-position: left; */
-	--canvas-dot-pattern: 	rgba(70, 58, 33);
+	--code-background: color-mix(in srgb, var(--dough-3) 55%, transparent);
+	--code-normal: var(--char);
+	--code-comment: var(--crust);
+	--code-function: var(--c-yellow);
+	--code-important: var(--c-red);
+	--code-keyword: var(--c-orange);
+	--code-operator: var(--crumb);
+	--code-property: var(--c-teal);
+	--code-punctuation: var(--crumb);
+	--code-string: var(--c-green);
+	--code-tag: var(--c-red);
+	--code-value: var(--c-purple);
+	--code-size: 0.9em;
 
-	--graph-node: rgb(255, 255, 255);
-	--graph-node-unresolved	: rgb(255, 0, 0);
-	--graph-node-focused	: rgb(0, 132, 255);
-	--graph-node-tag	: rgb(95, 90, 74);
-	--graph-node-attachment	: rgb(43, 255, 0);
-	--graph-line	: rgba(255, 237, 197, 0.288);
+	--table-border-color: color-mix(in srgb, var(--dough-4) 65%, transparent);
+	--table-header-background: transparent;
+	--table-header-background-hover: transparent;
+	--table-header-color: var(--char);
+	--table-header-weight: 700;
+	--table-row-alt-background: transparent;
+	--table-selection: var(--glaze);
+	--table-selection-border-color: var(--toast);
 
-  }
+	--tag-color: var(--toast);
+	--tag-color-hover: var(--toast-deep);
+	--tag-background: color-mix(in srgb, var(--toast) 11%, transparent);
+	--tag-background-hover: color-mix(in srgb, var(--toast) 20%, transparent);
+	--tag-border-color: color-mix(in srgb, var(--toast) 35%, transparent);
+	--tag-border-width: 0;
 
-.workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
+	--metadata-label-text-color: var(--crust);
+	--metadata-label-text-color-hover: var(--crumb);
+	--metadata-input-text-color: var(--char);
+	--pill-background: var(--dough-2);
+	--metadata-property-background-hover: color-mix(in srgb, var(--toast) 7%, transparent);
+	--metadata-property-box-shadow-hover: none;
+	--metadata-property-box-shadow-focus: 0 0 0 1px var(--toast);
+	--embed-border-start: 2px solid var(--dough-4);
+
+	--canvas-background: var(--dough);
+	--canvas-dot-pattern: var(--dough-4);
+	--canvas-card-label-color: var(--crumb);
+
+	--graph-node: var(--crumb);
+	--graph-node-focused: var(--toast);
+	--graph-node-tag: var(--c-green);
+	--graph-node-attachment: var(--c-teal);
+	--graph-node-unresolved: var(--dough-4);
+	--graph-line: var(--dough-4);
+	--graph-text: var(--char);
+
+	--scrollbar-bg: transparent;
+	--scrollbar-thumb-bg: color-mix(in srgb, var(--crust) 35%, transparent);
+	--scrollbar-active-thumb-bg: var(--crust);
+
+	--menu-background: var(--dough);
+	--menu-border-color: transparent;
+	--modal-background: var(--dough);
+	--modal-border-color: transparent;
+	--prompt-background: var(--dough);
+	--prompt-border-color: transparent;
+}
+
+/* Callouts take their colour as r, g, b */
+.theme-light {
+	--callout-default: 58, 96, 128;
+	--callout-info: 58, 96, 128;
+	--callout-todo: 58, 96, 128;
+	--callout-summary: 43, 107, 94;
+	--callout-tip: 43, 107, 94;
+	--callout-important: 149, 67, 9;
+	--callout-warning: 149, 67, 9;
+	--callout-question: 116, 83, 0;
+	--callout-success: 75, 93, 23;
+	--callout-fail: 168, 50, 31;
+	--callout-error: 168, 50, 31;
+	--callout-bug: 168, 50, 31;
+	--callout-example: 123, 74, 114;
+	--callout-quote: 94, 69, 42;
+}
+
+.theme-dark {
+	--callout-default: 143, 176, 201;
+	--callout-info: 143, 176, 201;
+	--callout-todo: 143, 176, 201;
+	--callout-summary: 133, 184, 164;
+	--callout-tip: 133, 184, 164;
+	--callout-important: 232, 160, 78;
+	--callout-warning: 232, 160, 78;
+	--callout-question: 230, 194, 99;
+	--callout-success: 169, 182, 101;
+	--callout-fail: 236, 128, 105;
+	--callout-error: 236, 128, 105;
+	--callout-bug: 236, 128, 105;
+	--callout-example: 199, 155, 189;
+	--callout-quote: 196, 174, 142;
+}
+
+/* ---------- Window ---------- */
+
+/* One speckled sheet of dough, with the page resting on it */
+.app-container {
+	background: var(--ink) var(--dough-2);
+}
+
+.workspace,
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split,
+.mod-sidedock .workspace-tab-container,
+.mod-sidedock .workspace-leaf,
+.mod-sidedock .workspace-leaf-content,
+.mod-sidedock .workspace-leaf-content .view-content,
+.mod-sidedock .workspace-tab-header-container,
+.mod-sidedock .nav-header,
+.workspace-sidedock-vault-profile {
+	background: none;
+	border-color: transparent;
+}
+
+.workspace-split.mod-root {
+	background: none;
+}
+
+.mod-root > .workspace-tabs > .workspace-tab-container {
+	border-radius: 12px 12px 0 0;
+	overflow: hidden;
+}
+
+.mod-root .view-content {
+	background: var(--ink-page) var(--dough);
+}
+
+.mod-root .markdown-source-view,
+.mod-root .markdown-reading-view,
+.mod-root .markdown-preview-view,
+.mod-root .cm-scroller {
+	background: none;
+}
+
+.workspace-tab-header-container,
+.workspace-ribbon {
+	border: 0;
+}
+
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after,
+.workspace-ribbon::before {
 	display: none;
 }
 
-svg * {
-	stroke-linecap: square;
-	stroke-linejoin: miter;
-	rx: 0;
-	ry: 0;
+.mod-root .workspace-tab-header.is-active {
+	box-shadow: none;
 }
 
-.menu {
-	padding: var(--size-2-1);
-	color: rgb(75, 58, 33);
-	background-color: rgba(161, 134, 109, 0.63);
-	backdrop-filter: blur(2px);
+/* Keep the focus ring for the keyboard, where it helps */
+body:not(.is-phone) .workspace-leaf.mod-active .tree-item-self.is-active.has-focus:not(:focus-visible) {
+	box-shadow: none;
 }
 
-.menu-item {
-	padding: var(--size-4-1) var(--size-4-2);
+.status-bar {
+	background: var(--dough);
+	border: 0;
 }
 
-.menu-separator {
-	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
+.menu,
+.modal,
+.prompt,
+.suggestion-container {
+	border: 0;
+	box-shadow: 0 8px 32px rgba(40, 22, 6, 0.24);
+}
+
+/* ---------- Writing ---------- */
+
+/* A divider is one stamped sun between two scored lines */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .cm-line hr {
+	height: 22px;
+	border: 0;
+	background:
+		linear-gradient(var(--dough-4), var(--dough-4)) left center / calc(50% - 22px) 1px no-repeat,
+		linear-gradient(var(--dough-4), var(--dough-4)) right center / calc(50% - 22px) 1px no-repeat;
+	position: relative;
+}
+
+.markdown-rendered hr::after,
+.markdown-source-view.mod-cm6 .cm-line hr::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	width: 22px;
+	height: 22px;
+	background: var(--toast);
+	-webkit-mask: var(--sun) center / contain no-repeat;
+	mask: var(--sun) center / contain no-repeat;
+}
+
+/* Each finished task is a small baked biscuit */
+input[type="checkbox"] {
+	border-width: 1.5px;
+}
+
+input[type="checkbox"]:checked::after {
+	-webkit-mask-image: var(--sun);
+	mask-image: var(--sun);
+	-webkit-mask-size: 86%;
+	mask-size: 86%;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+}
+
+.markdown-rendered blockquote {
+	padding: 0.7em 1.1em;
+	background: var(--dough-2);
+	border-radius: 10px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+	background: var(--dough-2);
+}
+
+.markdown-rendered code:not(pre code),
+.cm-s-obsidian .cm-inline-code {
+	padding: 0.1em 0.4em;
+}
+
+.markdown-rendered pre {
+	border-radius: 10px;
+	padding: 1.1em 1.25em;
+}
+
+.callout {
+	border: 0;
+	background: rgba(var(--callout-color), 0.11);
+	mix-blend-mode: normal;
+}
+
+.callout-title {
+	font-weight: 700;
+}
+
+/* Tables are ruled like a ledger: rows only */
+.markdown-rendered table {
+	border: hidden;
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget :is(th, td) {
+	border-width: 0 0 1px;
+	padding: 0.55em 1.4em 0.55em 0;
+}
+
+.markdown-rendered a:not(.tag):not(.internal-link.is-unresolved) {
+	text-underline-offset: 0.22em;
+	text-decoration-thickness: 1px;
+}
+
+kbd {
+	border: 1px solid var(--dough-4);
+	border-bottom-width: 2px;
+	border-radius: 5px;
+	background: var(--dough-2);
+	color: var(--char);
+}
+
+/* ---------- Controls ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	.tree-item-self,
+	.clickable-icon,
+	button,
+	.workspace-tab-header-inner {
+		transition: background-color 120ms ease, color 120ms ease;
+	}
+}
+
+button:focus-visible,
+.clickable-icon:focus-visible,
+.nav-file-title:focus-visible {
+	outline: 2px solid var(--toast);
+	outline-offset: 1px;
+}
+
+@media print {
+	.theme-light,
+	.theme-dark {
+		--dough: #ffffff;
+	}
 }
