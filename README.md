@@ -1,41 +1,40 @@
-# Ayigbe Biscuit
+# Jali
 
-A calm [Obsidian](https://obsidian.md) theme: pale dough, toasted edges and a flick of ink.
+An [Obsidian](https://obsidian.md) theme with paper by day, deep blue by night, and one warm light.
 
-It is named after Ayigbe biscuit, the crisp coconut and cassava biscuit made by the [Ewe people](https://en.wikipedia.org/wiki/Ewe_people) of Ghana. Each one has a sun pressed into the middle, and so does every task you finish.
+A jali is a pierced screen from South Asian and Islamic architecture. It doesn't block light, it shapes it. This theme follows the design of [JALI](https://github.com/PhidLarkson), my research lab working on language, sight and distance.
 
-![Ayigbe Biscuit in light mode](docs/light.png)
+![Jali in light mode](docs/light.png)
 
-![Ayigbe Biscuit in dark mode](docs/dark.png)
+![Jali in dark mode](docs/dark.png)
 
-- **One speckled sheet.** No borders around panels, so your notes are the only thing that stands out.
-- **The sun.** It marks finished tasks and sits in the middle of every divider.
-- **Easy to read.** Text and code colours are chosen for contrast in both light and dark.
-- **Light.** One CSS file of about 18 KB. No fonts, images or scripts to download.
+- **Ink speckle.** Every note opens with a small printed landscape: a sun over the day, a moon over the night. It scrolls away as you write, and no text ever sits on it.
+- **Waves, not rules.** Dividers, tables and quotes are drawn as waves. The page meets the sidebar in a cloud edge.
+- **Small openings.** Bullets are stars. A finished task is a braille dot, pressed in ink.
+- **Made for our languages.** Headings are in Gentium and text is in Noto Sans, both with the letters for Twi, Ewe and Ga: ɛ ɔ ŋ ɖ ƒ ɣ ʋ.
+- **Light.** One file of about 150 KB, with the fonts and pictures inside. Nothing is downloaded while you use it.
 
-![Editing a note](docs/editing.png)
+![Writing in Jali](docs/writing.png)
 
 ## Install
 
-1. Download `manifest.json` and `theme.css` from the [latest release](https://github.com/PhidLarkson/ayigbe-biscuit-obsidian-theme/releases/latest).
-2. Put them in `<your vault>/.obsidian/themes/Ayigbe Biscuit/`.
-3. In Obsidian, open **Settings → Appearance** and choose **Ayigbe Biscuit**.
+1. Download `manifest.json` and `theme.css` from the [latest release](https://github.com/PhidLarkson/jali-obsidian-theme/releases/latest).
+2. Put them in `<your vault>/.obsidian/themes/Jali/`.
+3. In Obsidian, open **Settings → Appearance** and choose **Jali**.
 
-It uses JetBrains Mono if you have it, then IBM Plex Mono or your system's monospace font. You can pick any font in the same settings page.
+If you've set your own fonts there, they are used for your text. Clear them to see the theme's.
 
 ## Make it yours
 
-Every colour is set once, at the top of `theme.css`. To change one without touching the theme, add a CSS snippet:
+Every colour is set once, at the top of `theme.css`. To change something without touching the theme, add a CSS snippet:
 
 ```css
-.theme-light { --toast: #3a6080; }   /* links, buttons and suns */
-body { --ink: none; --ink-page: none; }   /* no speckle */
+body { --header: 0px; }              /* hide the picture */
+.theme-light { --light: #d5daf5; }   /* a cooler highlight */
 ```
 
-Ideas and pull requests are welcome.
-
-<p align="center"><img src="https://github.com/user-attachments/assets/af598c5c-0ebe-4114-b1bc-58350c37d125" width="360" alt="A pile of Ayigbe biscuits, each with a sun pressed into it"></p>
+This theme used to be called Ayigbe Biscuit. That version is still in the [2.0.0 release](https://github.com/PhidLarkson/jali-obsidian-theme/releases/tag/2.0.0).
 
 ## License
 
-[MIT](LICENSE)
+The theme is [MIT](LICENSE). The fonts inside it are under the [SIL Open Font License](OFL.txt).
